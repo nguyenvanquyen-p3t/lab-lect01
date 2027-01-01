@@ -3,7 +3,7 @@
 ## 1. Thông tin chung
 
 - **Thông tin trường**: Khoa Công nghệ Thông tin 2, Học viện Công nghệ Bưu chính Viễn thông - Phân viện Thành phố Hồ Chí Minh.
-- **Thông tin môn học phần**: INT1405 Hệ thống Phân tán · Chương 1
+- **Thông tin môn học phần**: INT1405 Hệ thống Phân tán
 
 ## 2. Thông tin sinh viên
 
@@ -13,9 +13,12 @@
 
 ## 3. Đề bài và mục tiêu
 
+**Bài thực hành thuộc Chương 1 — Tổng quan về hệ thống phân tán — Nguyên lý, kiến trúc và mô hình**  
+*The Illusion of One — An Overview of Distributed Systems: Principles, Architectures, and Paradigms*
+
 Thiết kế biểu mẫu đăng ký có hai cách kiểm tra dữ liệu. Đo thời gian phản hồi với dữ liệu đúng và sai, đếm số yêu cầu HTTP và giải thích vì sao server vẫn phải kiểm tra lại.
 
-**Tài liệu tham khảo** — Bài giảng 01 *Overview*, slide 21.
+**Vị trí đề bài** — Slide 21 của bài giảng.
 
 Backend dùng Python standard library; giao diện dùng HTML/CSS và JavaScript thuần cho phần kiểm tra tại client, gửi API và đo thời gian. Không cần cài thư viện ngoài, framework hoặc cơ sở dữ liệu.
 
