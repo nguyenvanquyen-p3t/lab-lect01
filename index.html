@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 01 · Che giấu độ trễ</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">HỆ PHÂN TÁN / LECTURE 01</p>
+      <h1>Kiểm tra gần hơn, phản hồi nhanh hơn.</h1>
+      <p>So sánh form đăng ký chỉ kiểm tra tại server với form kiểm tra tại client trước khi gửi.</p>
+      <p class="latency">Độ trễ khứ hồi mô phỏng: <strong id="delay">đang đọc…</strong></p>
+    </header>
+
+    <section class="panel" aria-labelledby="form-title">
+      <div class="section-heading">
+        <h2 id="form-title">1. Nhập dữ liệu đăng ký</h2>
+        <div class="presets">
+          <button type="button" id="invalid-example" class="secondary">Mẫu sai</button>
+          <button type="button" id="valid-example" class="secondary">Mẫu đúng</button>
+        </div>
+      </div>
+      <!-- novalidate prevents native HTML validation from hiding the server-only case. -->
+      <form id="register-form" novalidate>
+        <div class="fields">
+          <label>Tên đăng nhập
+            <input name="username" id="username" autocomplete="username" aria-describedby="username-help">
+            <small id="username-help">3–20 ký tự: chữ A–Z, a–z, số hoặc _.</small>
+          </label>
+          <label>Email
+            <input name="email" id="email" type="email" autocomplete="email" aria-describedby="email-help">
+            <small id="email-help">Ví dụ: an@example.com</small>
+          </label>
+          <label>Mật khẩu demo
+            <input name="password" id="password" type="password" autocomplete="new-password" aria-describedby="password-help">
+            <small id="password-help">8–128 ký tự. Chỉ dùng dữ liệu giả.</small>
+          </label>
+        </div>
+        <div class="actions">
+          <button type="submit" id="compare">So sánh hai cách</button>
+          <button type="button" id="server-only" class="secondary">kiểm tra ở server</button>
+          <button type="button" id="client-first" class="secondary">Kiểm tra tại client trước</button>
+        </div>
+      </form>
+      <p class="note">Bấm “Mẫu sai” rồi “So sánh hai cách” để thấy thời gian chờ khác nhau rõ nhất. Demo không lưu tài khoản hay mật khẩu.</p>
+      <noscript>Vui lòng bật JavaScript để chạy phần kiểm tra tại client và đo thời gian theo yêu cầu lab.</noscript>
+    </section>
+
+    <section aria-labelledby="results-title">
+      <h2 id="results-title">2. Quan sát kết quả</h2>
+      <div class="results">
+        <article class="panel result" id="server-result" aria-live="polite" aria-atomic="true">
+          <p class="eyebrow">CÁCH TRUYỀN THỐNG</p>
+          <h3>Chỉ kiểm tra ở server</h3>
+          <p class="flow">Client → WAN → Server → WAN → Client</p>
+          <p class="status">Chưa chạy.</p>
+          <ul class="errors"></ul>
+          <dl>
+            <div><dt>Thời gian phản hồi</dt><dd class="elapsed">—</dd></div>
+            <div><dt>Request đăng ký gửi đi</dt><dd class="requests">—</dd></div>
+          </dl>
+        </article>
+        <article class="panel result" id="client-result" aria-live="polite" aria-atomic="true">
+          <p class="eyebrow">LATENCY HIDING</p>
+          <h3>Kiểm tra ở client trước</h3>
+          <p class="flow">Client kiểm tra → chỉ gửi khi hợp lệ → Server</p>
+          <p class="status">Chưa chạy.</p>
+          <ul class="errors"></ul>
+          <dl>
+            <div><dt>Thời gian phản hồi</dt><dd class="elapsed">—</dd></div>
+            <div><dt>Request đăng ký gửi đi</dt><dd class="requests">—</dd></div>
+          </dl>
+        </article>
+      </div>
+      <p class="summary" id="summary" role="status">Hai cách dùng chung dữ liệu và cùng một API để so sánh công bằng.</p>
+    </section>
+
+    <section class="panel explanation" aria-labelledby="explanation-title">
+      <h2 id="explanation-title">3. Liên hệ với bài học</h2>
+      <p><strong>“Latency is zero” là giả định sai chính được giảm tác động.</strong> Với dữ liệu sai định dạng, kiểm tra tại client trả lỗi ngay và tránh một lần khứ hồi WAN.</p>
+      <p>Việc giảm request cũng giảm băng thông và chi phí truyền tải, liên quan đến “Bandwidth is infinite” và “Transport cost is zero”.</p>
+      <p>Với dữ liệu đúng, client vẫn phải chờ server. Kiểm tra tại client không thay thế kiểm tra ở server và không giải quyết lỗi mạng hay bảo mật.</p>
+    </section>
+    <footer>Python standard library · HTML · CSS · JavaScript thuần</footer>
+  </main>
+</body>
+</html>
